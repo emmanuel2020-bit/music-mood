@@ -1,0 +1,61 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Your Mood Results - Wellness App
+    link(rel="stylesheet", href="/style.css")
+    link(href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap", rel="stylesheet")
+    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css")
+  
+  body
+    .container
+      header.header
+        h1
+          i.fas.fa-heart
+          |  Your Mood Results
+        p.subtitle Here's your personalized inspiration and music
+    
+      main.main-content
+        .results-section
+          .quote-card
+            .quote-icon
+              i.fas.fa-quote-left
+            blockquote.quote-text= quoteData
+            cite.quote-author= `- ${quoteAuthor}`
+            .quote-actions
+              a.back-btn(href="/")
+                i.fas.fa-arrow-left
+                |  Try Another Mood
+          
+          .music-card
+            .music-icon
+              i.fas.fa-music
+            h3 Your Mood Playlist
+            if playlistUrl
+              .spotify-embed
+                iframe(
+                  src=playlistUrl,
+                  width="100%",
+                  height="380",
+                  frameborder="0",
+                  allowtransparency="true",
+                  allow="encrypted-media"
+                )
+              .music-actions
+                a.spotify-btn(href=playlistUrl.replace("/embed/", "/"), target="_blank")
+                  i.fab.fa-spotify
+                  |  Open in Spotify
+            else
+              .playlist-error
+                p
+                  i.fas.fa-exclamation-circle
+                  |  Playlist not available
+                p Try selecting a different mood
+            .music-actions
+              a.back-btn(href="/")
+                i.fas.fa-arrow-left
+                |  Try Another Mood
+      
+      footer.footer
+        p copyright &copy; 2025 Mood Music & Quotes        

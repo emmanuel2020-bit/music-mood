@@ -1,0 +1,44 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Mood Music & Quotes - Wellness App
+    link(rel="stylesheet", href="/style.css")
+    link(href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap", rel="stylesheet")
+    link(rel="stylesheet", href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css")
+  
+  body
+    .container
+      header.header
+        h1
+          i.fas.fa-heart
+          |  Mood Music & Quotes
+        p.subtitle Find your perfect mood with music and inspiration
+      
+      main.main-content
+        section.mood-section
+          h2 How are you feeling today?
+          form.mood-form(action="/answer", method="get")
+            .mood-buttons
+              button.mood-btn(type="submit", name="mood", value="happy")
+                i.fas.fa-smile
+                span Happy
+              button.mood-btn(type="submit", name="mood", value="sad")
+                i.fas.fa-cloud-rain
+                span Sad
+              button.mood-btn(type="submit", name="mood", value="calm")
+                i.fas.fa-leaf
+                span Calm
+              button.mood-btn(type="submit", name="mood", value="motivated")
+                i.fas.fa-fire
+                span Motivated
+              button.mood-btn(type="submit", name="mood", value="stressed")
+                i.fas.fa-exclamation-triangle
+                span Stressed
+              button.mood-btn(type="submit", name="mood", value="energetic")
+                i.fas.fa-bolt
+                span Energetic
+      
+      footer.footer
+        p copyright &copy; 2025 Mood Music & Quotes
